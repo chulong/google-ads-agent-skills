@@ -19,6 +19,7 @@ Defaults, unless the user gives others: last 30 days, minimum spend of 20 in the
 2. Call `google_get_live_performance` with `customerId`, `level: "account"` and `days: 30`.
    - If `totals` is missing, or its cost or conversions are null, report the account as unknown and stop.
    - If the account spent money and has zero conversions, stop here. The likely problem is tracking. Use the `check-conversion-tracking` skill.
+   - If there are more conversions than clicks, small actions such as page views are probably counted. The cost per conversion is then too low to use as a threshold. Say this first, use only the minimum spend in step 4, call the results candidates, and suggest the `check-conversion-tracking` skill. Do not propose pauses until the user has seen this.
 3. Call `google_get_live_performance` with `level: "keyword"` and the same `days`. It returns up to 60 keywords with the highest cost, so say that lower-cost keywords were not checked.
 4. Work out the account's cost per conversion: cost divided by conversions. Keep keywords that meet all of these:
    - status is `ENABLED`

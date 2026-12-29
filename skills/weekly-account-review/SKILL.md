@@ -15,6 +15,8 @@ Needs the AdOps MCP server (`https://adops.optell.com/api/mcp`). This skill only
 4. Call it for both periods with `level: "campaign_spend"` to see which campaigns moved the spend.
 5. If conversions changed a lot, call it with `level: "campaign"` and `days: 7` for clicks, conversions and cost per conversion by campaign. `endDate` does not work at this level, so do not claim a campaign-level conversion change between the two weeks.
 
+If both periods have no spend, call it with `level: "account"` and `days: 60` to find the last day with activity. Report that date and suggest checking for a pause, billing or account issue. The data does not show the cause.
+
 If `totals` contains a null value in either period, leave out the percentage change for that metric and say why.
 
 ## Report
